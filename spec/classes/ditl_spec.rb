@@ -31,15 +31,15 @@ describe 'datastore::ditl' do
             ensure: 'present',
             mode: '0755',
           ).with_content(
-            %r{PCAP_BASE_DIR=/opt/volume1/cbor}
+            %r{PCAP_BASE_DIR=/opt/volume1/cbor},
           ).without_content(
-            %r{ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R capture.ditl.dns-oarc.net}
+            %r{ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R capture.ditl.dns-oarc.net},
           ).with_content(
-            %r{-i /home/pcapture/.ssh/oarc_id_rsa}
+            %r{-i /home/pcapture/.ssh/oarc_id_rsa},
           ).with_content(
-            %r{foobar@capture.ditl.dns-oarc.net}
+            %r{foobar@capture.ditl.dns-oarc.net},
           ).with_content(
-            %r{find \$\{PCAP_BASE_DIR\} -type f -name \*\.\{bz2,xz\}}
+            %r{find \$\{PCAP_BASE_DIR\} -type f -name \*\.\{bz2,xz\}},
           )
         end
         it do
@@ -66,7 +66,7 @@ describe 'datastore::ditl' do
           it { is_expected.to compile }
           it do
             is_expected.to contain_file('/usr/local/bin/ditl_upload').with_content(
-              %r{bob@capture.ditl.dns-oarc.net}
+              %r{bob@capture.ditl.dns-oarc.net},
             )
           end
         end
@@ -75,9 +75,9 @@ describe 'datastore::ditl' do
           it { is_expected.to compile }
           it do
             is_expected.to contain_file(
-              '/usr/local/bin/ditl_upload'
+              '/usr/local/bin/ditl_upload',
             ).with_content(
-              %r{ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R capture.ditl.dns-oarc.net}
+              %r{ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R capture.ditl.dns-oarc.net},
             )
           end
         end
@@ -86,7 +86,7 @@ describe 'datastore::ditl' do
           it { is_expected.to compile }
           it do
             is_expected.to contain_file('/usr/local/bin/ditl_upload').with_content(
-              %r{PCAP_BASE_DIR=/foo/bar}
+              %r{PCAP_BASE_DIR=/foo/bar},
             )
           end
         end
@@ -95,7 +95,7 @@ describe 'datastore::ditl' do
           it { is_expected.to compile }
           it do
             is_expected.to contain_file('/usr/local/bin/ditl_upload').with_content(
-              %r{find \$\{PCAP_BASE_DIR\} -type f -name foobar}
+              %r{find \$\{PCAP_BASE_DIR\} -type f -name foobar},
             )
           end
         end
@@ -104,7 +104,7 @@ describe 'datastore::ditl' do
           it { is_expected.to compile }
           it do
             is_expected.to contain_file('/usr/local/bin/ditl_upload').with_content(
-              %r{foobar\@foo.bar}
+              %r{foobar\@foo.bar},
             )
           end
         end

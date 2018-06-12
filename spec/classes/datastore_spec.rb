@@ -27,7 +27,8 @@ describe 'datastore' do
   # it { pp catalogue.resources }
   on_supported_os.each do |os, facts|
     context "on #{os}" do
-    let(:facts) { facts }
+      let(:facts) { facts }
+
       describe 'check default config' do
         it { is_expected.to compile.with_all_deps }
         it do
@@ -113,7 +114,7 @@ describe 'datastore' do
           it { is_expected.to contain_cron('upload-octo').with_ensure('absent') }
           it do
             is_expected.to contain_file(
-              '/home/pcapture/.ssh//OCTO.rsa'
+              '/home/pcapture/.ssh//OCTO.rsa',
             ).with_ensure('absent')
           end
         end
