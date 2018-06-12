@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+
+# Copyright (c) 2013, Internet Corporation for Assigned Names and Numbers
+# 
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose with or without fee is hereby granted, provided that the above
+# copyright notice and this permission notice appear in all copies.
+#
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+# 2013 Dave Knight <dave@knig.ht>
+# 2017 Jim Hague <jim@sinodun.com>
+#
+LOGGER="/usr/bin/logger -t ditl"
+LOCK=/tmp/ditl.lock
+PCAP_BASE_DIR=<%= @pcap_base_dir %>
+
+if [ -f ${LOCK} ]; then
+  echo "Lockfile ${LOCK} exists, exiting" | ${LOGGER}
+  exit
+else
+    echo $$ > ${LOCK}
+    trap "rm -f ${LOCK}; exit 1" HUP INT TERM
+fi
+
+<%- if @clean_known_hosts -%>
+ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R <%= @upload_host %>  >/dev/null 2>&1
+<%- end -%>
+
+SSH="/usr/bin/ssh
+       -4
+       -q
+       -o PasswordAuthentication=no
+       -o StrictHostKeyChecking=no
+       -o PreferredAuthentications=publickey
+       -i <%= @upload_key_file %>
+       <%= @upload_user %>@<%= @upload_host %>
+       ditl"
+
+find ${PCAP_BASE_DIR} -type f -name <%= @pattern %> -size +0c 2>/dev/null | \
+    while read pcap
+    do
+        #upload_name=$(echo $pcap | sed -e "s:^${PCAP_BASE_DIR}/\?::" -e "s:/pcap::" -e "s:/:-:g")
+        # That line before break OARC receiving end.
+        # upload_name MUST be == $DIR/$NODENAME (see pcap-submit-to-oarc.sh) with $DIR being as112, l-root or whatever
+        #
+        # We assume that ${pcap} is something like:
+        # pcap=/opt/volume1/cbor/L-Root/run01/pcap/20170412-064950_300.pcap.xz
+        module_name=$(echo ${pcap} | cut -d "/" -f5)
+        host_name=$(echo ${pcap} | cut -d "/" -f6)
+        upload_name="${module_name}-${host_name}"
+        base_name=$(basename ${pcap} .pcap.xz)
+
+        done=${pcap}.done
+        fail=${pcap}.fail
+
+        if [ ! -f ${done} -a ! -f ${fail} ]; then
+            md5=$( md5sum ${pcap} | awk '{print $1}' )
+            echo "${upload_name} ${base_name} upload ${md5}" | ${LOGGER}
+            output=$( ${SSH} ${upload_name} ${md5} < ${pcap} )
+
+            if [ $? -eq 0 ]; then
+                echo "${upload_name} ${base_name} upload ok" | ${LOGGER}
+                if [ "$output" = "MD5 ${md5}" ]; then
+                    echo "${upload_name} ${base_name} md5 ok" | ${LOGGER}
+                    touch ${done}
+                else
+                    echo "${upload_name} ${base_name} md5 fail" | ${LOGGER}
+                    touch ${fail}
+                fi
+            else
+                echo "${upload_name} ${base_name} upload fail" | ${LOGGER}
+                touch ${fail}
+            fi
+        fi
+    done
+
+rm -f ${LOCK}
+exit 0
