@@ -32,14 +32,23 @@ LogStartProcess "Removing old data"
 find ${INCOMING} -mtime +60 -type f -name '20*.pcap.*' -exec rm '{}' \;
 LogTime "Removing old data"
 
-# prep-upload CBOR
-LogStartProcess "prep-upload CBOR"
+# prep-upload CBOR old name
+LogStartProcess "prep-upload CBOR (IMRS old naming)"
 /usr/local/bin/prep-upload.sh \
 	-s /opt/volume1/cbor/L-Root \
 	-d /opt/volume1/outgoing_octo_cbor \
 	-r '[a-z][a-z][a-z][0-9][0-9]' \
 	-P '*.cbor.xz' &>> ${LOG_FILE}
-LogTime "prep-upload CBOR"
+LogTime "prep-upload CBOR (IMRS old naming)"
+
+LogStartProcess "prep-upload CBOR (IMRS 2018 naming version)"
+/usr/local/bin/prep-upload.sh \
+	-s /opt/volume1/cbor/L-Root \
+	-d /opt/volume1/outgoing_octo_cbor \
+	-r '[a-z][a-z][0-9][0-9]-[a-z][a-z]-[a-z][a-z][a-z]' \
+	-P '*.cbor.xz' &>> ${LOG_FILE}
+LogTime "prep-upload CBOR (IMRS 2018 naming version)"
+
 
 # rsync job for OCTO cbors
 LogStartProcess "filesync-upload CBOR"
@@ -50,7 +59,7 @@ LogStartProcess "filesync-upload CBOR"
 	-u l-root-traffic \
  	-k /home/pcapture/.ssh/OCTO.rsa \
 	-b 0 \
-	-P '*.l.root-servers.org' \
+	-P '*.l.root-servers.org *.l.dns.icann.org' \
 	-E \
 	-L ${LOG_FILE}
 LogTime "filesync-upload CBOR"
