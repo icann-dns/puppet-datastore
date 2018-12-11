@@ -20,7 +20,7 @@ done
 LOG_ALLFILES="allfiles.log"
 LOG_LASTFILE="lastfile.log"
 if [ -z ${SRCDIR} ] ; then
-   SRCDIR=/opt/volume1/incoming
+   SRCDIR=/opt/volume1/cbor
 fi
 
 if [ -z ${DSTDIR} ] ; then
@@ -28,11 +28,11 @@ if [ -z ${DSTDIR} ] ; then
 fi
 
 if [ -z ${REGEXDIR} ] ; then
-   REGEXDIR='*.l.root-servers.org'
+   REGEXDIR='[a-z][a-z][0-9][0-9]-[a-z][a-z]-[a-z][a-z][a-z]'
 fi
 
 if [ -z ${REGEXFILE} ] ; then
-   REGEXFILE='*.pcap.xz *.pcap.bz2'
+   REGEXFILE='*.cbor.xz'
 fi
 
 # Main starts here
@@ -42,10 +42,10 @@ for DIR in $(find ${SRCDIR} -maxdepth 1 -type d -name "${REGEXDIR}" -print|sort)
     
 	# Check out DST DIR to see what was the last file syncd and the line number position
 	NAME="$(basename ${DIR})"
-	if [[ ${NAME} =~ .*l.root-servers.org ]] ; then
+	if [[ ${NAME} =~ .*l.dns.icann.org ]] ; then
 	   SERVER=${NAME}
 	else
-	   SERVER=${NAME}.l.root-servers.org
+	   SERVER=${NAME}.l.dns.icann.org
 	   cd cbor
 	   DIR=${DIR}/cbor
     fi
