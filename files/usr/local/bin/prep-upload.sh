@@ -46,8 +46,10 @@ for DIR in $(find ${SRCDIR} -maxdepth 1 -type d -name "${REGEXDIR}" -print|sort)
 	   SERVER=${NAME}
 	else
 	   SERVER=${NAME}.l.dns.icann.org
-	   cd cbor
-	   DIR=${DIR}/cbor
+	   cd cbor 2>/dev/null
+	   if [ $? -eq 0 ] ; then 
+	   	   DIR=${DIR}/cbor
+	   fi   
     fi
 	
     # Check out SRCDIR and store all those filenames in a log-file.
@@ -63,8 +65,8 @@ for DIR in $(find ${SRCDIR} -maxdepth 1 -type d -name "${REGEXDIR}" -print|sort)
 	mv -f ${DSTDIR}/${SERVER}-tmp ${DSTDIR}/${SERVER}
 
     if [ -f ${DSTDIR}/${SERVER}/${LOG_LASTFILE} ] ; then
-       LAST=$(tail -n 1 ${DSTDIR}/${SERVER}/${LOG_LASTFILE})
-       NUM=$(grep -n ${LAST} ${DIR}/${LOG_ALLFILES}| cut -d ":" -f1)
+       LAST=$(tail -n 1 ${DSTDIR}/${SERVER}/${LOG_LASTFILE} 2>/dev/null)
+       NUM=$(grep -n ${LAST} ${DIR}/${LOG_ALLFILES} 2>/dev/null| cut -d ":" -f1)
     else
        NUM=0
     fi
