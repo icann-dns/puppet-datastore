@@ -9,3 +9,4 @@ fixtures:
         repo: https://github.com/voxpupuli/puppet-logrotate.git
         ref: v2.0.0
     forge_modules:
+      cron_core: "puppetlabs/cron_core"
