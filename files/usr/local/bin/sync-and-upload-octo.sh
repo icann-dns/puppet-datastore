@@ -28,18 +28,9 @@ Logging "CRON $0 start"
 
 # Delete old incoming files
 LogStartProcess "Removing old data"
-# We keep only last 2 months of data
-find ${INCOMING} -mtime +60 -type f -name '20*.pcap.*' -exec rm '{}' \;
+# We keep only last 90 days of data
+find ${INCOMING} -mtime +90 -type f -name '20*.pcap.*' -exec rm '{}' \;
 LogTime "Removing old data"
-
-# prep-upload CBOR old name
-LogStartProcess "prep-upload CBOR (IMRS old naming)"
-/usr/local/bin/prep-upload.sh \
-	-s /opt/volume1/cbor/L-Root \
-	-d /opt/volume1/outgoing_octo_cbor \
-	-r '[a-z][a-z][a-z][0-9][0-9]' \
-	-P '*.cbor.xz' &>> ${LOG_FILE}
-LogTime "prep-upload CBOR (IMRS old naming)"
 
 LogStartProcess "prep-upload CBOR (IMRS 2018 naming version)"
 /usr/local/bin/prep-upload.sh \
