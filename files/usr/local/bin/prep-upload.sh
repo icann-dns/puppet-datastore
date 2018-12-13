@@ -2,7 +2,7 @@
 # 
 # Create HARD links for files so they can be uploaded from a new dir (and then deleted from a new process)
 #
-# 2016 ICANN DNS Engineering
+# 2018 ICANN DNS Engineering
 #set -f
 export PATH=/usr/bin:/bin
 
@@ -12,7 +12,7 @@ while getopts "s:d:r:P:" opt; do
      s ) SRCDIR=${OPTARG} ;;
 	 d ) DSTDIR=${OPTARG} ;;
 	 r ) REGEXDIR=${OPTARG} ;;
-	 P ) REGEXFILE=${OPTARG} ;;
+	 P ) PATTERNFILE=${OPTARG} ;;
    esac
 done  
 
@@ -24,15 +24,15 @@ if [ -z ${SRCDIR} ] ; then
 fi
 
 if [ -z ${DSTDIR} ] ; then
-   DSTDIR=/opt/volume1/outgoing_octo
+   DSTDIR=/opt/volume1/outgoing_octo_cbor
 fi
 
 if [ -z ${REGEXDIR} ] ; then
    REGEXDIR='[a-z][a-z][0-9][0-9]-[a-z][a-z]-[a-z][a-z][a-z]'
 fi
 
-if [ -z ${REGEXFILE} ] ; then
-   REGEXFILE='*.cbor.xz'
+if [ -z ${PATTERNFILE} ] ; then
+   PATTERNFILE='*.cbor.xz'
 fi
 
 # Main starts here
@@ -55,8 +55,8 @@ for DIR in $(find ${SRCDIR} -maxdepth 1 -type d -name "${REGEXDIR}" -print|sort)
     # Check out SRCDIR and store all those filenames in a log-file.
     # Overwrite OK. Ordered by time... newest at bottom.
     # stop using ls as we hit ARG_MAX limit
-    # ls -tr ${REGEXFILE} > ${DIR}/${LOG_ALLFILES} 
-    find . -maxdepth 1 -type f -name "${REGEXFILE}" -printf '%P\n'|sort > ${DIR}/${LOG_ALLFILES}
+    # ls -tr ${PATTERNFILE} > ${DIR}/${LOG_ALLFILES} 
+    find . -maxdepth 1 -type f -name "${PATTERNFILE}" -printf '%P\n' 2>/dev/null|sort > ${DIR}/${LOG_ALLFILES}
 
 	# Reduce dir size (See bug http://linux.derkeiler.com/Mailing-Lists/Kernel/2009-05/msg07244.html)
 	mkdir -p ${DSTDIR}/${SERVER}  ${DSTDIR}/${SERVER}-tmp
@@ -86,5 +86,4 @@ for DIR in $(find ${SRCDIR} -maxdepth 1 -type d -name "${REGEXDIR}" -print|sort)
            fi
         fi
     done
-
 done
