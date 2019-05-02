@@ -120,11 +120,6 @@ describe 'datastore::ditl' do
               %r{find \$\{PCAP_BASE_DIR\} -type f -name foobar},
             )
           end
-          it do
-            is_expected.to contain_file('/usr/local/bin/ditl_retry').with_content(
-              %r{find \$\{PCAP_BASE_DIR\} -type f -name foobar},
-            )
-          end
         end
         context 'upload_host' do
           before(:each) { params.merge!(upload_host: 'foo.bar') }
