@@ -43,6 +43,14 @@ describe 'datastore::ditl' do
           )
         end
         it do
+          is_expected.to contain_file('/usr/local/bin/ditl_retry').with(
+            ensure: 'present',
+            mode: '0755',
+          ).with_content(
+            %r{PCAP_BASE_DIR=/opt/volume1/cbor},
+          )
+        end
+        it do
           is_expected.to contain_file('/home/pcapture/.ssh/oarc_id_rsa').with(
             ensure: 'present',
             mode: '0600',
@@ -57,6 +65,15 @@ describe 'datastore::ditl' do
             user: 'pcapture',
             minute: '*/10',
             require: 'File[/usr/local/bin/ditl_upload]',
+          )
+        end
+        it do
+          is_expected.to contain_cron('ditl_retry').with(
+            ensure: 'present',
+            command: '/usr/local/bin/ditl_retry',
+            user: 'pcapture',
+            minute: '0',
+            require: 'File[/usr/local/bin/ditl_retry]',
           )
         end
       end
