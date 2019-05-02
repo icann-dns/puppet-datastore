@@ -106,6 +106,11 @@ describe 'datastore::ditl' do
               %r{PCAP_BASE_DIR=/foo/bar},
             )
           end
+          it do
+            is_expected.to contain_file('/usr/local/bin/ditl_retry').with_content(
+              %r{PCAP_BASE_DIR=/foo/bar},
+            )
+          end
         end
         context 'pattern' do
           before(:each) { params.merge!(pattern: 'foobar') }
