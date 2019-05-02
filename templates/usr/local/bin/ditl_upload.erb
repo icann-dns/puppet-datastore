@@ -34,7 +34,6 @@ ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R <%= @upload_host %>  >/dev/nu
 <%- end -%>
 
 SSH="/usr/bin/ssh
-       -4
        -q
        -o PasswordAuthentication=no
        -o StrictHostKeyChecking=no
@@ -66,9 +65,8 @@ find ${PCAP_BASE_DIR} -type f -name <%= @pattern %> -size +0c 2>/dev/null | \
             output=$( ${SSH} ${upload_name} ${md5} < ${pcap} )
 
             if [ $? -eq 0 ]; then
-                echo "${upload_name} ${base_name} upload ok" | ${LOGGER}
                 if [ "$output" = "MD5 ${md5}" ]; then
-                    echo "${upload_name} ${base_name} md5 ok" | ${LOGGER}
+                    echo "${upload_name} ${base_name} upload  ok" | ${LOGGER}
                     touch ${done}
                 else
                     echo "${upload_name} ${base_name} md5 fail" | ${LOGGER}
