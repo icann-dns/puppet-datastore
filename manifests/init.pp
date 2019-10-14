@@ -24,6 +24,7 @@ class datastore(
   file { "${data}/outgoing_octo_cbor":
     ensure => directory,
     mode   => '0775',
+    owner  => $data_user,
     group  => $data_group,
   }
 # commenting out as it would not work on ubuntu 14 due to bug, replaced with /etc/rc.local
