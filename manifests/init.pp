@@ -16,7 +16,12 @@ class datastore(
   String                    $logrotate_size   = '100M',
   Stdlib::Absolutepath      $log_file         = '/var/log/upload-octo.log',
 ) {
-  file {$data:
+  file { $data:
+    ensure => directory,
+    mode   => '0775',
+    group  => $data_group,
+  }
+  file { "${data}/outgoing_octo_cbor":
     ensure => directory,
     mode   => '0775',
     group  => $data_group,
