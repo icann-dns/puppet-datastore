@@ -61,12 +61,11 @@ find ${PCAP_BASE_DIR} -type f -name <%= @pattern %> -size +0c 2>/dev/null | \
 
         if [ ! -f ${done} -a ! -f ${fail} ]; then
             md5=$( md5sum ${pcap} | awk '{print $1}' )
-            echo "${upload_name} ${base_name} upload ${md5}" | ${LOGGER}
             output=$( ${SSH} ${upload_name} ${md5} < ${pcap} )
 
             if [ $? -eq 0 ]; then
                 if [ "$output" = "MD5 ${md5}" ]; then
-                    echo "${upload_name} ${base_name} upload  ok" | ${LOGGER}
+                    echo "${upload_name} ${base_name} upload ok" | ${LOGGER}
                     touch ${done}
                 else
                     echo "${upload_name} ${base_name} md5 fail" | ${LOGGER}
