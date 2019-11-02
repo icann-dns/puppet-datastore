@@ -25,13 +25,13 @@ function LogStartProcess(){
 # Start Log
 Logging "CRON $0 start"
 
-LogStartProcess "prep-upload CBOR (IMRS 2018 naming version)"
+LogStartProcess "prep-upload CBOR files"
 /usr/local/bin/prep-upload.sh \
 	-s /opt/volume1/cbor/L-Root \
 	-d /opt/volume1/outgoing_octo_cbor \
 	-r '[a-z][a-z][0-9][0-9]-[a-z][a-z]-[a-z][a-z][a-z]' \
 	-P '*.cbor.xz' &>> ${LOG_FILE}
-LogTime "prep-upload CBOR (IMRS 2018 naming version)"
+LogTime "prep-upload CBOR files"
 
 # rsync job for OCTO cbors
 LogStartProcess "filesync-upload CBOR"
