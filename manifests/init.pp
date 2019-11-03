@@ -27,14 +27,6 @@ class datastore(
     owner  => $data_user,
     group  => $data_group,
   }
-# commenting out as it would not work on ubuntu 14 due to bug, replaced with /etc/rc.local
-#  mount {$data:
-#    ensure  => mounted,
-#    atboot  => false,
-#    device  => '/dev/mapper/volume1-part1',
-#    fstype  => 'ext4',
-#    require => File[$data],
-#  }
   file {$ssh_key_dir:
     ensure => directory,
     mode   => '0600',
@@ -50,19 +42,19 @@ class datastore(
     group   => $data_group,
   }
   file {$prep_script:
-    ensure => present,
+    ensure => $ensure,
     source => "puppet:///modules/datastore/${prep_script}",
     mode   => '0755',
     owner  => $data_user,
   }
   file {$upload_script:
-    ensure => present,
+    ensure => $ensure,
     source => "puppet:///modules/datastore/${upload_script}",
     mode   => '0755',
     owner  => $data_user,
   }
   file {$cronjob_script:
-    ensure => present,
+    ensure => $ensure,
     source => "puppet:///modules/datastore/${cronjob_script}",
     mode   => '0755',
     owner  => $data_user,
