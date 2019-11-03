@@ -4,8 +4,8 @@ class datastore::cbor (
   Boolean                   $enabled          = true,
   Stdlib::Absolutepath      $prep_script      = '/usr/local/bin/prep-upload.sh',
   Stdlib::Absolutepath      $cronjob_script   = '/usr/local/bin/sync-and-upload-octo.sh',
-  String                    $data_user        = 'pcapture',
-  String                    $data_group       = 'pcapture',
+  String                    $data_user        = $datastore::data_user,
+  String                    $data_group       = $datastore::data_group,
 ) {
   $ensure = $enabled ? {
     true    => 'present',
@@ -43,6 +43,7 @@ class datastore::cbor (
     require => [
       File[$prep_script],
       File[$cronjob_script],
+      File[$datastore::upload_script],
     ],
   }
 }

@@ -1,9 +1,9 @@
 # == Class: datastore::pcapture
 #
 class datastore::pcapture (
-  Boolean              $enabled       = true,
-  Stdlib::Absolutepath $upload_script = '/usr/local/bin/upload-pcapture-octo.sh',
-  String               $data_user     = 'pcapture',
+  Boolean              $enabled        = true,
+  Stdlib::Absolutepath $cronjob_script = '/usr/local/bin/upload-pcapture-octo.sh',
+  String               $data_user      = $datastore::data_user,
 ) {
   $ensure = $enabled ? {
     true    => 'present',
@@ -12,13 +12,16 @@ class datastore::pcapture (
   file {$upload_script:
     ensure => $ensure,
     mode   => '0755',
-    source => "puppet:///modules/datastore/${upload_script}",;
+    source => "puppet:///modules/datastore/${cronjob_script}",;
   }
   cron { 'upload-pcapture-octo':
     ensure  => $ensure,
-    command => "/usr/bin/flock -n /var/lock/upload-pcapture-octo.lock ${upload_script}",
+    command => "/usr/bin/flock -n /var/lock/upload-pcapture-octo.lock ${cronjob_script}",
     user    => $data_user,
     minute  => '*/10',
-    require => File[$upload_script];
+    require => [
+      File[$cronjob_script],
+      File[$datastore::upload_script],
+    ],
   }
 }
