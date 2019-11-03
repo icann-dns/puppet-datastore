@@ -15,7 +15,7 @@ class datastore::pcapture (
     owner  => $data_user,
     group  => $data_group,
   }
-  file {$upload_script:
+  file {$cronjob_script:
     ensure => $ensure,
     mode   => '0755',
     source => "puppet:///modules/datastore/${cronjob_script}",;
