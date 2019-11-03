@@ -40,7 +40,7 @@ class datastore (
     group  => $data_group,
   }
   if $logrotate_enable and $::kernel != 'FreeBSD' {
-    logrotate::rule { 'datastore':
+    logrotate::rule { 'upload-octo':
     path        => $log_file,
     rotate      => $logrotate_rotate,
     size        => $logrotate_size,
