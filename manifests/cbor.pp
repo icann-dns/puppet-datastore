@@ -29,12 +29,6 @@ class datastore::cbor (
     mode   => '0755',
     owner  => $data_user,
   }
-  file {$log_file:
-    ensure => present,
-    mode   => '0664',
-    owner  => $data_user,
-    group  => $data_group,
-  }
   cron {'upload-octo':
     ensure  => $ensure,
     command => "/usr/bin/flock -n /var/lock/upload-octo.lock ${cronjob_script}",
