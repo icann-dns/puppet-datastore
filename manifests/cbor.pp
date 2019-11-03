@@ -1,53 +1,25 @@
 # == Class: datastore::cbor
 #
 class datastore::cbor (
-  String                    $ssh_key,
   Boolean                   $enabled          = true,
   Stdlib::Absolutepath      $prep_script      = '/usr/local/bin/prep-upload.sh',
-  Stdlib::Absolutepath      $upload_script    = '/usr/local/bin/filesync-upload.sh',
   Stdlib::Absolutepath      $cronjob_script   = '/usr/local/bin/sync-and-upload-octo.sh',
   String                    $data_user        = 'pcapture',
   String                    $data_group       = 'pcapture',
-  Stdlib::Absolutepath      $ssh_key_dir      = "/home/${data_user}/.ssh/",
-  Stdlib::Absolutepath      $ssh_key_file     = "${ssh_key_dir}/OCTO.rsa",
-  Boolean                   $logrotate_enable = true,
-  Integer[1,100]            $logrotate_rotate = 5,
-  String                    $logrotate_size   = '100M',
-  Stdlib::Absolutepath      $log_file         = '/var/log/upload-octo.log',
 ) {
   $ensure = $enabled ? {
     true    => 'present',
     default => 'absent',
   }
-  file { '/opt/volume1//outgoing_octo_cbor':
+  file { '/opt/volume1/outgoing_octo_cbor':
     ensure => directory,
     mode   => '0775',
     owner  => $data_user,
     group  => $data_group,
   }
-  file {$ssh_key_dir:
-    ensure => directory,
-    mode   => '0600',
-    source => $ssh_key_dir,
-    owner  => $data_user,
-    group  => $data_group,
-  }
-  file {$ssh_key_file:
-    ensure  => $ensure,
-    mode    => '0600',
-    content => $ssh_key,
-    owner   => $data_user,
-    group   => $data_group,
-  }
   file {$prep_script:
     ensure => $ensure,
     source => "puppet:///modules/datastore/${prep_script}",
-    mode   => '0755',
-    owner  => $data_user,
-  }
-  file {$upload_script:
-    ensure => $ensure,
-    source => "puppet:///modules/datastore/${upload_script}",
     mode   => '0755',
     owner  => $data_user,
   }
@@ -70,19 +42,7 @@ class datastore::cbor (
     minute  => '*/5',
     require => [
       File[$prep_script],
-      File[$upload_script],
       File[$cronjob_script],
-      File[$ssh_key_file],
     ],
-  }
-  if $logrotate_enable and $::kernel != 'FreeBSD' {
-    logrotate::rule { 'upload-octo':
-    path        => $log_file,
-    rotate      => $logrotate_rotate,
-    size        => $logrotate_size,
-    compress    => true,
-    create_mode => '0644',
-    create      => true,
-    }
   }
 }
