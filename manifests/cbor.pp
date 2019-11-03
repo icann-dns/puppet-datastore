@@ -1,6 +1,6 @@
-# == Class: datastore
+# == Class: datastore::cbor
 #
-class datastore(
+class datastore::cbor (
   String                    $ssh_key,
   Boolean                   $enabled          = true,
   Stdlib::Absolutepath      $prep_script      = '/usr/local/bin/prep-upload.sh',
