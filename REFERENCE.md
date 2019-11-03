@@ -6,7 +6,9 @@
 **Classes**
 
 * [`datastore`](#datastore): == Class: datastore
+* [`datastore::cbor`](#datastorecbor): == Class: datastore::cbor
 * [`datastore::ditl`](#datastoreditl): == Class: datastore::ditl
+* [`datastore::pcapture`](#datastorepcapture): == Class: datastore::pcapture
 
 ## Classes
 
@@ -39,6 +41,116 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: '/opt/volume1'
+
+##### `prep_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/prep-upload.sh'
+
+##### `upload_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/filesync-upload.sh'
+
+##### `cronjob_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/sync-and-upload-octo.sh'
+
+##### `data_user`
+
+Data type: `String`
+
+
+
+Default value: 'pcapture'
+
+##### `data_group`
+
+Data type: `String`
+
+
+
+Default value: 'pcapture'
+
+##### `ssh_key_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: "/home/${data_user}/.ssh/"
+
+##### `ssh_key_file`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: "${ssh_key_dir}/OCTO.rsa"
+
+##### `logrotate_enable`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### `logrotate_rotate`
+
+Data type: `Integer[1,100]`
+
+
+
+Default value: 5
+
+##### `logrotate_size`
+
+Data type: `String`
+
+
+
+Default value: '100M'
+
+##### `log_file`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/var/log/upload-octo.log'
+
+### datastore::cbor
+
+== Class: datastore::cbor
+
+#### Parameters
+
+The following parameters are available in the `datastore::cbor` class.
+
+##### `ssh_key`
+
+Data type: `String`
+
+
+
+##### `enabled`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
 
 ##### `prep_script`
 
@@ -203,4 +315,36 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: '/home/pcapture/.ssh/oarc_id_rsa'
+
+### datastore::pcapture
+
+== Class: datastore::pcapture
+
+#### Parameters
+
+The following parameters are available in the `datastore::pcapture` class.
+
+##### `enabled`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### `upload_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/upload-pcapture-octo.sh'
+
+##### `data_user`
+
+Data type: `String`
+
+
+
+Default value: 'pcapture'
 
