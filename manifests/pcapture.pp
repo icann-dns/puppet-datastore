@@ -4,6 +4,8 @@ class datastore::pcapture (
   Boolean              $enabled        = true,
   Stdlib::Absolutepath $cronjob_script = '/usr/local/bin/upload-pcapture-octo.sh',
   String               $data_user      = $datastore::data_user,
+  String               $data_group     = $datastore::data_group,
+
 ) {
   $ensure = $enabled ? {
     true    => 'present',
@@ -11,7 +13,6 @@ class datastore::pcapture (
   }
   file { "${datastore::data}/pcapture":
     ensure => directory,
-    mode   => '0775',
     owner  => $data_user,
     group  => $data_group,
   }
@@ -26,8 +27,9 @@ class datastore::pcapture (
     user    => $data_user,
     minute  => '*/10',
     require => [
-      File[$cronjob_script],
+      File["${datastore::data}/pcapture"],
       File[$datastore::upload_script],
+      File[$cronjob_script],
     ],
   }
 }

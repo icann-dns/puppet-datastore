@@ -13,7 +13,6 @@ class datastore::cbor (
   }
   file { "${datastore::data}/outgoing_octo_cbor":
     ensure => directory,
-    mode   => '0775',
     owner  => $data_user,
     group  => $data_group,
   }
@@ -35,9 +34,10 @@ class datastore::cbor (
     user    => $data_user,
     minute  => '*/5',
     require => [
+      File["${datastore::data}/outgoing_octo_cbor"],
+      File[$datastore::upload_script],
       File[$prep_script],
       File[$cronjob_script],
-      File[$datastore::upload_script],
     ],
   }
 }
