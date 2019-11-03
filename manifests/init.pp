@@ -2,6 +2,7 @@
 #
 class datastore (
   String                    $ssh_key,
+  Stdlib::Absolutepath      $data             = '/opt/volume1',
   Stdlib::Absolutepath      $upload_script    = '/usr/local/bin/filesync-upload.sh',
   String                    $data_user        = 'pcapture',
   String                    $data_group       = 'pcapture',
@@ -12,6 +13,11 @@ class datastore (
   String                    $logrotate_size   = '100M',
   Stdlib::Absolutepath      $log_file         = '/var/log/upload-octo.log',
 ) {
+  file { $data:
+    ensure => directory,
+    mode   => '0775',
+    group  => $data_group,
+  }
   file {$ssh_key_dir:
     ensure => directory,
     mode   => '0600',

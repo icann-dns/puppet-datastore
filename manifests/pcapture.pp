@@ -9,6 +9,12 @@ class datastore::pcapture (
     true    => 'present',
     default => 'absent',
   }
+  file { "${datastore::data}/pcapture":
+    ensure => directory,
+    mode   => '0775',
+    owner  => $data_user,
+    group  => $data_group,
+  }
   file {$upload_script:
     ensure => $ensure,
     mode   => '0755',

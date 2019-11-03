@@ -11,7 +11,7 @@ class datastore::cbor (
     true    => 'present',
     default => 'absent',
   }
-  file { '/opt/volume1/outgoing_octo_cbor':
+  file { "${datastore::data}/outgoing_octo_cbor":
     ensure => directory,
     mode   => '0775',
     owner  => $data_user,
