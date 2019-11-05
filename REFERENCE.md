@@ -5,19 +5,20 @@
 
 **Classes**
 
+* [`datastore`](#datastore): == Class: datastore
 * [`datastore::cbor`](#datastorecbor): == Class: datastore::cbor
 * [`datastore::ditl`](#datastoreditl): == Class: datastore::ditl
 * [`datastore::pcapture`](#datastorepcapture): == Class: datastore::pcapture
 
 ## Classes
 
-### datastore::cbor
+### datastore
 
-== Class: datastore::cbor
+== Class: datastore
 
 #### Parameters
 
-The following parameters are available in the `datastore::cbor` class.
+The following parameters are available in the `datastore` class.
 
 ##### `ssh_key`
 
@@ -25,21 +26,13 @@ Data type: `String`
 
 
 
-##### `enabled`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### `prep_script`
+##### `data`
 
 Data type: `Stdlib::Absolutepath`
 
 
 
-Default value: '/usr/local/bin/prep-upload.sh'
+Default value: '/opt/volume1'
 
 ##### `upload_script`
 
@@ -48,14 +41,6 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: '/usr/local/bin/filesync-upload.sh'
-
-##### `cronjob_script`
-
-Data type: `Stdlib::Absolutepath`
-
-
-
-Default value: '/usr/local/bin/sync-and-upload-octo.sh'
 
 ##### `data_user`
 
@@ -120,6 +105,54 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: '/var/log/upload-octo.log'
+
+### datastore::cbor
+
+== Class: datastore::cbor
+
+#### Parameters
+
+The following parameters are available in the `datastore::cbor` class.
+
+##### `enabled`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### `prep_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/prep-upload.sh'
+
+##### `cronjob_script`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: '/usr/local/bin/sync-and-upload-octo.sh'
+
+##### `data_user`
+
+Data type: `String`
+
+
+
+Default value: $datastore::data_user
+
+##### `data_group`
+
+Data type: `String`
+
+
+
+Default value: $datastore::data_group
 
 ### datastore::ditl
 
@@ -213,7 +246,7 @@ Data type: `Boolean`
 
 Default value: `true`
 
-##### `upload_script`
+##### `cronjob_script`
 
 Data type: `Stdlib::Absolutepath`
 
@@ -227,5 +260,13 @@ Data type: `String`
 
 
 
-Default value: 'pcapture'
+Default value: $datastore::data_user
+
+##### `data_group`
+
+Data type: `String`
+
+
+
+Default value: $datastore::data_group
 
