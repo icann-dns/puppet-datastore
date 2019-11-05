@@ -7,6 +7,7 @@ class datastore::cbor (
   String                    $data_user        = $datastore::data_user,
   String                    $data_group       = $datastore::data_group,
 ) {
+  include datastore
   $ensure = $enabled ? {
     true    => 'present',
     default => 'absent',
