@@ -1,3 +1,4 @@
+# Upload file for datastore::ditl module
 #!/usr/bin/env bash
 
 # Copyright (c) 2013, Internet Corporation for Assigned Names and Numbers
@@ -30,7 +31,7 @@ else
 fi
 
 <%- if @clean_known_hosts -%>
-ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R <%= @upload_host %>  >/dev/null 2>&1
+ssh-keygen -f "~/.ssh/known_hosts" -R <%= @upload_host %>  >/dev/null 2>&1
 <%- end -%>
 
 SSH="/usr/bin/ssh
