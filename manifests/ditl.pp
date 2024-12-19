@@ -1,4 +1,13 @@
-# == Class: datastore::ditl
+# @summary Configure DITL upload
+# @param upload_key SSH private key for the upload
+# @param upload_user User to upload as
+# @param clean_known_hosts Whether to clean the known_hosts file
+# @param data_user User that owns the data
+# @param enabled Whether the DITL upload should be enabled
+# @param pcap_base_dir Base directory for the PCAP files
+# @param pattern Pattern to match PCAP files
+# @param upload_host Host to upload to
+# @param upload_key_file Path to the SSH private key
 #
 class datastore::ditl (
   String               $upload_key,
@@ -15,31 +24,31 @@ class datastore::ditl (
     true    => 'present',
     default => 'absent',
   }
-  file {'/usr/local/bin/ditl_upload':
-    ensure  => $ensure,
-    mode    => '0755',
-    content => template('datastore/usr/local/bin/ditl_upload.erb');
+  file {
+    default:
+      ensure => stdlib::ensure($enabled, 'file'),
+      mode   => '0755';
+    '/usr/local/bin/ditl_upload':
+      content => template('datastore/usr/local/bin/ditl_upload.erb');
+    '/usr/local/bin/ditl_retry':
+      content => template('datastore/usr/local/bin/ditl_retry.erb');
   }
-  file {'/usr/local/bin/ditl_retry':
-    ensure  => $ensure,
-    mode    => '0755',
-    content => template('datastore/usr/local/bin/ditl_retry.erb');
-  }
-  file{$upload_key_file:
-    ensure  => $ensure,
+  file { $upload_key_file:
+    ensure  => stdlib::ensure($enabled, 'file'),
     mode    => '0600',
     owner   => $data_user,
     content => $upload_key;
   }
+  $cron_ensure = $enabled.bool2str('present', 'absent')
   cron { 'ditl_upload':
-    ensure  => $ensure,
+    ensure  => $cron_ensure,
     command => '/usr/local/bin/ditl_upload',
     user    => $data_user,
     minute  => '*/10',
     require => File['/usr/local/bin/ditl_upload'];
   }
   cron { 'ditl_retry':
-    ensure  => $ensure,
+    ensure  => $cron_ensure,
     command => '/usr/local/bin/ditl_retry',
     user    => $data_user,
     minute  => '0',

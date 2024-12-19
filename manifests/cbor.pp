@@ -1,4 +1,10 @@
-# == Class: datastore::cbor
+# @summary Configure the CBOR data store
+# @param enabled Whether the CBOR data store should be enabled
+# @param prep_script Path to the script that prepares the data for upload
+# @param cronjob_script Path to the script that syncs and uploads the data
+# @param data_user User that owns the data
+# @param data_group Group that owns the data
+
 #
 class datastore::cbor (
   Boolean                   $enabled          = true,
@@ -7,37 +13,33 @@ class datastore::cbor (
   String                    $data_user        = $datastore::data_user,
   String                    $data_group       = $datastore::data_group,
 ) {
-  $ensure = $enabled ? {
-    true    => 'present',
-    default => 'absent',
-  }
+  include datastore
+
   file { "${datastore::data}/outgoing_octo_cbor":
     ensure => directory,
     owner  => $data_user,
     group  => $data_group,
   }
-  file {$prep_script:
-    ensure => $ensure,
-    source => "puppet:///modules/datastore/${prep_script}",
-    mode   => '0755',
-    owner  => $data_user,
+  file {
+    default:
+      ensure => stdlib::ensure($enabled, 'file'),
+      mode   => '0755',
+      owner  => $data_user;
+    $prep_script:
+      source => "puppet:///modules/datastore/${prep_script}";
+    $cronjob_script:
+      source => "puppet:///modules/datastore/${cronjob_script}",
   }
-  file {$cronjob_script:
-    ensure => $ensure,
-    source => "puppet:///modules/datastore/${cronjob_script}",
-    mode   => '0755',
-    owner  => $data_user,
-  }
-  cron {'upload-octo':
-    ensure  => $ensure,
+  cron { 'upload-octo':
+    ensure  => $enabled.bool2str('present', 'absent'),
     command => "/usr/bin/flock -n /var/lock/upload-octo.lock ${cronjob_script}",
     user    => $data_user,
     minute  => '*/5',
-    require => [
-      File["${datastore::data}/outgoing_octo_cbor"],
-      File[$datastore::upload_script],
-      File[$prep_script],
-      File[$cronjob_script],
+    require => File[
+      "${datastore::data}/outgoing_octo_cbor",
+      $datastore::upload_script,
+      $prep_script,
+      $cronjob_script
     ],
   }
 }
