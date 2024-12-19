@@ -4,7 +4,6 @@
 # @param cronjob_script Path to the script that syncs and uploads the data
 # @param data_user User that owns the data
 # @param data_group Group that owns the data
-
 #
 class datastore::cbor (
   Boolean                   $enabled          = true,
