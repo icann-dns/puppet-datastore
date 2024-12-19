@@ -31,7 +31,7 @@ describe 'datastore::ditl' do
 
         it do
           is_expected.to contain_file('/usr/local/bin/ditl_upload').with(
-            ensure: 'present',
+            ensure: 'file',
             mode: '0755'
           ).with_content(
             %r{PCAP_BASE_DIR=/opt/volume1/cbor}
@@ -48,7 +48,7 @@ describe 'datastore::ditl' do
 
         it do
           is_expected.to contain_file('/usr/local/bin/ditl_retry').with(
-            ensure: 'present',
+            ensure: 'file',
             mode: '0755'
           ).with_content(
             %r{PCAP_BASE_DIR=/opt/volume1/cbor}
@@ -57,7 +57,7 @@ describe 'datastore::ditl' do
 
         it do
           is_expected.to contain_file('/home/pcapture/.ssh/oarc_id_rsa').with(
-            ensure: 'present',
+            ensure: 'file',
             mode: '0600',
             owner: 'pcapture',
             content: 'SECRET'
@@ -107,7 +107,7 @@ describe 'datastore::ditl' do
             is_expected.to contain_file(
               '/usr/local/bin/ditl_upload'
             ).with_content(
-              %r{ssh-keygen -f "/home/pcapture/.ssh/known_hosts" -R capture.ditl.dns-oarc.net}
+              %r{ssh-keygen -f "~/.ssh/known_hosts" -R capture.ditl.dns-oarc.net}
             )
           end
         end
